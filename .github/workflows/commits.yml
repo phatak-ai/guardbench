@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   check:
+    # Shown as the status check's name, and the one to require in branch protection.
+    name: commit hygiene
     runs-on: ubuntu-latest
     if: ${{ !endsWith(github.actor, '[bot]') }}
     steps:
