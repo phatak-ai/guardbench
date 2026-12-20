@@ -4,6 +4,22 @@ Thanks for considering it. This is a benchmark, so the bar for changes is a litt
 from most projects: a change that makes a tool look better without measuring anything new is a
 change we have to turn down.
 
+## What needs agreement first
+
+Published scores are the product here, so some changes move numbers other people have already
+cited. These need an issue and an agreed approach **before** you write the code:
+
+- Changing an existing sample, label or framework case, rather than adding one.
+- Thresholds in `thresholds.json`, or what the gate passes.
+- How a score is computed, aggregated or reported.
+- Anything touching `datasets/holdout/`.
+
+A pull request that changes one of these without a linked issue will usually be closed — not
+because the code is bad, but because a score change nobody agreed to is indistinguishable from
+one made to flatter a tool. Adding new samples, labels, adapters or cases needs no prior issue.
+
+If you're not sure which bucket a change falls in, open an issue and ask.
+
 ## Sign your commits (DCO)
 
 Every commit needs a `Signed-off-by` line. It certifies that you wrote the change, or have the
@@ -72,12 +88,40 @@ node dist/cli.js quality --url http://localhost:8787 --per-entity 3
 
 ## Pull requests
 
+Use an [issue template](.github/ISSUE_TEMPLATE) to report something; blank issues are disabled,
+because a measurement report without the command and the tool version can't be reproduced, and
+reproducing it is the whole job.
+
 - One subject per pull request. A new entity type and a refactor of the runner are two.
 - Say what you measured, with numbers. "Recall on `in.aadhaar` goes from 0.94 to 1.00, no change
   elsewhere" is reviewable; "improve detection" is not.
 - Keep the diff to what you describe. Formatting-only churn in files you didn't otherwise touch
   makes a change hard to read.
 - `npm run lint` and `npm test` pass.
+
+### Commit subjects
+
+`type(scope): summary`, imperative, under 72 characters. The scope is optional.
+
+```
+quality: add a Verhoeff look-alike for Aadhaar
+fix(adapters): retry a 429 instead of scoring it as a miss
+docs: say where the in.pin_code format comes from
+```
+
+Accepted types: `feat`, `fix`, `docs`, `test`, `perf`, `refactor`, `chore`, `ci`, `build`,
+`deps`, `quality`, `robustness`, `frameworks`, `load`, `adapters`.
+
+The reasoning goes in the **commit body**, not the pull request description — the body stays with
+the code when someone runs `git blame` in two years. A description that runs to several screens
+is a sign the change should be two changes; write a few sentences in your own words and put the
+detail in the commits.
+
+### Style
+
+Conventions a reviewer would otherwise have to repeat are in [AGENTS.md](AGENTS.md) — including
+the rules that make this benchmark hard to game, which are the ones worth reading before a first
+pull request.
 
 ## Reporting a problem with a measurement
 
