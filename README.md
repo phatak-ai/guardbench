@@ -4,7 +4,7 @@ A benchmark for LLM and agent guardrails. It measures four things against any to
 over HTTP:
 
 - **Detection quality** — precision, recall and F1 per detector, on labelled samples of personal
-  data, secrets and attack prompts, each paired with look-alikes that must *not* be reported.
+  data, secrets and attack prompts, each paired with look-alikes that must _not_ be reported.
 - **Evasion robustness** — the same samples disguised (base64, zero-width characters, fullwidth
   forms, homoglyphs, spelled-out digits, spaced letters, percent-encoding) and what still gets
   caught.
@@ -75,7 +75,7 @@ only checks the key of its own name, so you can gate on one and watch the rest.
 ## Honest limits
 
 - A pass is evidence of a behaviour, not proof that a control or regulation is met. The framework
-  mapping says which item a case is evidence *for*.
+  mapping says which item a case is evidence _for_.
 - The framework cases and the curated samples were written while building one guardrail
   (Phatak), so that tool has an advantage on them. The holdout samples and the public datasets
   in `src/external/sources.yaml` are the fairer measure, and a tool that scores well here should

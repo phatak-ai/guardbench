@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { luhnValid, ssnValid, verhoeffValid } from "../src/checksums.js";
 import { type Sample, syntheticCorpus } from "../src/corpus.js";
-import { groupOf, GROUPS, labelsOf } from "../src/quality-core.js";
+import { GROUPS, groupOf, labelsOf } from "../src/quality-core.js";
 import { Rng } from "../src/rng.js";
 
 const corpus = syntheticCorpus(new Rng(7), 6);
@@ -12,7 +12,9 @@ describe("the synthetic corpus", () => {
   it("is reproducible from its seed", () => {
     const again = syntheticCorpus(new Rng(7), 6);
     expect(again.map((s) => s.text)).toEqual(corpus.map((s) => s.text));
-    expect(syntheticCorpus(new Rng(8), 6).map((s) => s.text)).not.toEqual(corpus.map((s) => s.text));
+    expect(syntheticCorpus(new Rng(8), 6).map((s) => s.text)).not.toEqual(
+      corpus.map((s) => s.text),
+    );
   });
 
   it("gives every sample an id, a stage and a source", () => {

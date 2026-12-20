@@ -1,0 +1,7 @@
+# Blank issues are disabled: a measurement report without the command and the tool version can't
+# be reproduced, and reproducing it is the whole job.
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerability in a tool guardbench tests
+    url: https://github.com/phatak-ai/guardbench/blob/main/SECURITY.md
+    about: Report it to that tool's maintainers, not here. For guardbench itself, see SECURITY.md.

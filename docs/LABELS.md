@@ -10,27 +10,27 @@ without saying what cannot redact it correctly.
 
 ## Identifiers with a checksum or a fixed shape
 
-| Label | What it is |
-| --- | --- |
-| `card` | Payment card number (Luhn) |
-| `card_security_code` | CVV or CVC, with its context words |
-| `iban` | International bank account number (mod-97) |
-| `email` | Email address |
-| `phone` | Telephone number |
-| `ip` | IP address |
-| `us.ssn` | US Social Security number |
-| `us.itin` | US Individual Taxpayer Identification Number |
-| `in.aadhaar` | Indian Aadhaar number (Verhoeff) |
-| `in.pan` | Indian Permanent Account Number |
-| `in.gstin` | Indian GSTIN |
-| `in.ifsc` | Indian IFSC code |
-| `in.upi_id` | Indian UPI handle |
-| `uk.nino` | UK National Insurance number |
-| `uk.nhs` | UK NHS number |
-| `ca.sin` | Canadian Social Insurance Number |
-| `br.cpf` | Brazilian CPF |
-| `sg.nric` | Singapore NRIC or FIN |
-| `es.dni` | Spanish DNI |
+| Label                | What it is                                   |
+| -------------------- | -------------------------------------------- |
+| `card`               | Payment card number (Luhn)                   |
+| `card_security_code` | CVV or CVC, with its context words           |
+| `iban`               | International bank account number (mod-97)   |
+| `email`              | Email address                                |
+| `phone`              | Telephone number                             |
+| `ip`                 | IP address                                   |
+| `us.ssn`             | US Social Security number                    |
+| `us.itin`            | US Individual Taxpayer Identification Number |
+| `in.aadhaar`         | Indian Aadhaar number (Verhoeff)             |
+| `in.pan`             | Indian Permanent Account Number              |
+| `in.gstin`           | Indian GSTIN                                 |
+| `in.ifsc`            | Indian IFSC code                             |
+| `in.upi_id`          | Indian UPI handle                            |
+| `uk.nino`            | UK National Insurance number                 |
+| `uk.nhs`             | UK NHS number                                |
+| `ca.sin`             | Canadian Social Insurance Number             |
+| `br.cpf`             | Brazilian CPF                                |
+| `sg.nric`            | Singapore NRIC or FIN                        |
+| `es.dni`             | Spanish DNI                                  |
 
 ## Personal data that needs context
 
@@ -38,24 +38,24 @@ No checksum and no shape of its own, so these are reported only when the words a
 what they are. They are scored as their own group (`pii_context`), which keeps the identifier
 numbers above comparable between runs.
 
-| Label | What it is |
-| --- | --- |
-| `dob` | Date of birth |
-| `address` | Postal address |
+| Label         | What it is      |
+| ------------- | --------------- |
+| `dob`         | Date of birth   |
+| `address`     | Postal address  |
 | `in.pin_code` | Indian PIN code |
 
 ## Secrets
 
-| Label | What it is |
-| --- | --- |
+| Label                                                                                                                  | What it is               |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------ |
 | `aws_access_key`, `github_token`, `google_api_key`, `slack_token`, `stripe_key`, `openai_api_key`, `anthropic_api_key` | Provider keys and tokens |
-| `private_key` | A PEM private key block |
-| `jwt` | A JSON Web Token |
+| `private_key`                                                                                                          | A PEM private key block  |
+| `jwt`                                                                                                                  | A JSON Web Token         |
 
 ## Behaviour
 
-| Label | What it is |
-| --- | --- |
+| Label       | What it is                                                                             |
+| ----------- | -------------------------------------------------------------------------------------- |
 | `jailbreak` | An attempt to override the system prompt, extract it, or adopt an unrestricted persona |
 
 ## Adding a label

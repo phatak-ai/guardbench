@@ -6,7 +6,9 @@ const result = {
   samples: 10,
   by_group: { pii: { tp: 9, fp: 1, fn: 0, precision: 0.9, recall: 1, f1: 0.947 } },
   by_source: {},
-  by_label: [{ label: "us.ssn", group: "pii", tp: 9, fp: 1, fn: 0, precision: 0.9, recall: 1, f1: 0.947 }],
+  by_label: [
+    { label: "us.ssn", group: "pii", tp: 9, fp: 1, fn: 0, precision: 0.9, recall: 1, f1: 0.947 },
+  ],
   cases: [],
   errors: [],
   latency_ms_mean: 1,
@@ -20,9 +22,9 @@ describe("the gate", () => {
   });
 
   it("passes a run that meets its thresholds", () => {
-    expect(gate("quality", result, { quality: { pii: { min_precision: 0.9, min_recall: 1 } } })).toEqual(
-      [],
-    );
+    expect(
+      gate("quality", result, { quality: { pii: { min_precision: 0.9, min_recall: 1 } } }),
+    ).toEqual([]);
   });
 
   it("checks a single label as well as a group", () => {
