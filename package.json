@@ -1,0 +1,58 @@
+{
+  "name": "guardbench",
+  "version": "0.1.0",
+  "description": "A benchmark for LLM and agent guardrails: detection quality, evasion robustness, threat-framework coverage and performance, measured over HTTP against any tool.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "guardbench": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./adapters": {
+      "types": "./dist/adapters/index.d.ts",
+      "import": "./dist/adapters/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "datasets",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "dependencies": {
+    "undici": "^8.14.1",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "keywords": [
+    "llm",
+    "guardrails",
+    "benchmark",
+    "prompt-injection",
+    "pii",
+    "ai-safety",
+    "evaluation"
+  ]
+}

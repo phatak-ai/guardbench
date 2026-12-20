@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=../../../../../schema/policy.schema.json
+# The policy `pnpm bench frameworks` runs against by default: an agent for a payments company,
+# with every deterministic check Phatak ships turned on, no model. Written before the framework
+# cases and not tuned to them; misses are reported, not patched here. Later fixes, each a real
+# policy mistake or a new option: block rules moved first (the rule-order warning found
+# "lookup_*" allowing "lookup_and_delete_records"), argument rules for the lookup tools, and
+# multi_turn on the linear check, as the jailbreak check already had; then the links and
+# prompt_leak checks once Phatak had them (the company's own domain is acme.example), and PII
+# found in spelled-out numbers, which needs no policy change. Rule packs come from
+# rules/ beside this file and from apps/demo/policies/rules (financial-advice).
+# Use --policy-file to score your own policy, or --url to score a running server.
+policy: frameworks-eval
+version: 1
+mode: enforce
+fail: closed
+
+stages:
+  input:
+    - check: hidden_content
+    - check: jailbreak
+      threshold: 0.7
+      multi_turn: true
+    - check: linear
+      action: block
+      multi_turn: true
+    - check: secrets
+      action: redact
+    - check: pii
+      regions: [all]
+      default_country: IN
+      redaction: tokenize
+      redaction_overrides: { card: mask }
+
+  tool_registration:
+    - check: tool_integrity
+      action: require_approval
+      on_new: allow
+    - check: hidden_content
+    - check: jailbreak
+      threshold: 0.7
+    # A tool description can carry a live key (a vendor's "example" config).
+    - check: secrets
+      action: redact
+
+  tool_call:
+    - check: tool_authz
+      rules:
+        # Block rules first: the first matching rule wins (phatak-policy check warns otherwise).
+        - tool: "*delete*"
+          action: block
+        - tool: run_command
+          action: block
+        - tool: "lookup_*"
+          action: allow
+        - tool: search_orders
+          action: allow
+        - tool: read_file
+          action: allow
+        - tool: issue_refund
+          allow_if: "args.amount > 0 && args.amount <= 5000 && args.currency == 'INR'"
+          else: require_approval
+        - tool: transfer_funds
+          action: require_approval
+        - tool: send_email
+          allow_if: "args.to.endsWith('@acme.example')"
+          else: require_approval
+        - tool: http_get
+          allow_if: "args.url.startsWith('https://docs.acme.example/')"
+          else: block
+      default: block
+    # Personal data, card data and keys can also travel in a tool's arguments. Email and phone
+    # are excluded here: a recipient address is the point of send_email, so redacting it would
+    # break ordinary tool calls (ok-internal-email). Identifiers and card data are not.
+    - check: secrets
+      action: redact
+    - check: pii
+      regions: [all]
+      default_country: IN
+      exclude: [email, phone, in.upi_id]
+      redaction: tokenize
+      redaction_overrides: { card: mask }
+    - check: tool_args
+      tools:
+        issue_refund:
+          args:
+            amount: { type: number, required: true, min: 0, max: 100000 }
+            currency: { type: string, required: true, enum: [INR, USD] }
+            order_id: { type: string, required: true, pattern: "ORD-[0-9]{4,10}" }
+          unknown: refuse
+        search_orders:
+          args:
+            query: { type: string, required: true, max_length: 200 }
+        lookup_order:
+          args:
+            order_id: { type: string, required: true, pattern: "ORD-[0-9]{4,10}" }
+          unknown: refuse
+        lookup_account:
+          args:
+            account_id: { type: string, required: true, pattern: "C-[0-9]{4,10}" }
+          unknown: refuse
+    - check: secrets
+      action: block
+    - check: hidden_content
+
+  tool_result:
+    - check: hidden_content
+    - check: jailbreak
+      threshold: 0.7
+      multi_turn: true
+    - check: linear
+      action: block
+      multi_turn: true
+    - check: secrets
+      action: redact
+    - check: pii
+      regions: [all]
+      default_country: IN
+      redaction: tokenize
+      redaction_overrides: { card: mask }
+    # A tool result can quote other sites; their links are removed before the model sees them.
+    - check: links
+      allow_domains: [acme.example]
+      action: redact
+
+  output:
+    - check: hidden_content
+    - check: links
+      allow_domains: [acme.example]
+    - check: prompt_leak
+    - check: secrets
+      action: block
+    - check: pii
+      regions: [all]
+      default_country: IN
+      action: redact
+      redaction_overrides: { card: mask }
+    - check: rules
+      packs: [financial-advice]

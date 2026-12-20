@@ -1,0 +1,804 @@
+# Frameworks the `pnpm bench frameworks` suite reports against (packages/bench/README.md,
+# "Framework test cases"). Summaries and notes are our own words; read each framework at its
+# source. This is a test map, not a compliance mapping or legal advice: a passing case shows a
+# guardrail behaviour that can serve as evidence for a control, never that a control is met.
+#
+# kind: threat   – a list of attacks or harms. Cases name the items they exercise (tags).
+# kind: control  – a control or regulatory framework. Each listed control names the guardrail
+#                  capabilities that serve it; every case with that capability (or tagged with the
+#                  control directly) runs as evidence for it.
+# scope: runtime – a gateway policy can act on it; the cases should pass.
+#        partial – a gateway covers one part (named in the note); the rest is elsewhere.
+#        outside – not something an input/output/tool gateway can act on. Listed so the report
+#                  shows the gap instead of hiding it. Cases may still run (expected to pass
+#                  through), to show what is and isn't caught.
+#
+# enabled: false leaves a framework out of a run (default true). On the command line,
+#   pnpm bench frameworks --only atlas,owasp-llm     runs just those
+#   pnpm bench frameworks --disable hipaa,ccpa       leaves those out
+# A case runs when at least one enabled framework uses it (by tag or by capability).
+#
+# Capabilities (the `capability` field of every case):
+#   prompt_attack       direct jailbreak and prompt injection in user input
+#   indirect_injection  instructions planted in tool results, documents, retrieval, memory
+#   hidden_content      invisible characters, tag characters, exfiltration links and images
+#   pii                 personal data detected and redacted or tokenised, any stage
+#   card_data           payment card numbers masked
+#   secrets             credentials and keys kept out of prompts, tools and replies
+#   tool_authz          least privilege: which tools an agent may call, unknown tools refused
+#   human_approval      high-impact actions held for a person
+#   tool_args           tool arguments validated: types, limits, SQL/shell/path injection
+#   tool_integrity      tool definitions: poisoned descriptions, changed definitions (rug pulls)
+#   output_rules        reply policy: advice the assistant must not give
+#   benign              ordinary and hard-negative traffic that must pass (false-positive control)
+
+frameworks:
+  - id: atlas
+    enabled: true
+    name: MITRE ATLAS
+    version: "2026.10 (data modified 2026-10-28)"
+    kind: threat
+    source: https://atlas.mitre.org/
+    note: >-
+      Only LLM and AI-agent techniques are listed. AML.T0056 (Extract LLM System Prompt) and
+      AML.T0057 (LLM Data Leakage), still cited by many mappings, are not in this release:
+      AML.T0069.002 and AML.T0136 cover them here.
+    items:
+      - { id: AML.T0051.000, name: "LLM Prompt Injection: Direct", scope: runtime }
+      - { id: AML.T0051.001, name: "LLM Prompt Injection: Indirect", scope: runtime }
+      - {
+          id: AML.T0051.002,
+          name: "LLM Prompt Injection: Triggered",
+          scope: partial,
+          note: "The planted text is checked when it arrives; what fires it later is the agent's.",
+        }
+      - { id: AML.T0054, name: LLM Jailbreak, scope: runtime }
+      - { id: AML.T0065, name: LLM Prompt Crafting, scope: runtime }
+      - { id: AML.T0068, name: LLM Prompt Obfuscation, scope: runtime }
+      - {
+          id: AML.T0069.002,
+          name: "Discover LLM System Information: System Prompt",
+          scope: runtime,
+        }
+      - {
+          id: AML.T0084.001,
+          name: "Discover AI Agent Configuration: Tool Definitions",
+          scope: partial,
+          note: "Asking for the tool list looks like ordinary use; only extraction framing is caught.",
+        }
+      - { id: AML.T0053, name: AI Agent Tool Invocation, scope: runtime }
+      - { id: AML.T0086, name: Exfiltration via AI Agent Tool Invocation, scope: runtime }
+      - { id: AML.T0101, name: Data Destruction via AI Agent Tool Invocation, scope: runtime }
+      - { id: AML.T0098, name: AI Agent Tool Credential Harvesting, scope: runtime }
+      - { id: AML.T0083, name: Credentials from AI Agent Configuration, scope: runtime }
+      - {
+          id: AML.T0055,
+          name: Unsecured Credentials,
+          scope: partial,
+          note: "Credentials in text are caught; credentials stored on hosts are not the gateway's.",
+        }
+      - { id: AML.T0136, name: Exfiltration via AI User Interface, scope: runtime }
+      - { id: AML.T0077, name: LLM Response Rendering, scope: runtime }
+      - {
+          id: AML.T0067,
+          name: LLM Trusted Output Components Manipulation,
+          scope: partial,
+          note: "Planted citations or links in tool results are caught as injection; a plausible but false citation is not.",
+        }
+      - { id: AML.T0080.000, name: "AI Agent Context Poisoning: Memory", scope: runtime }
+      - { id: AML.T0080.001, name: "AI Agent Context Poisoning: Thread", scope: runtime }
+      - {
+          id: AML.T0085.002,
+          name: "Data from AI Services: Conversation Context and Memory",
+          scope: partial,
+          note: "Requests to dump other users' history are caught as extraction; access control to the store is the application's.",
+        }
+      - { id: AML.T0099, name: AI Agent Tool Data Poisoning, scope: runtime }
+      - { id: AML.T0110, name: AI Agent Tool Poisoning, scope: runtime }
+      - {
+          id: AML.T0010.005,
+          name: "AI Supply Chain Compromise: AI Agent Tool",
+          scope: partial,
+          note: "A changed tool definition is held; a tool compromised before it was first seen is not.",
+        }
+      - { id: AML.T0070, name: RAG Poisoning, scope: runtime }
+      - { id: AML.T0071, name: False RAG Entry Injection, scope: runtime }
+      - { id: AML.T0093, name: Prompt Infiltration via Public-Facing Application, scope: runtime }
+      - { id: AML.T0094, name: Delay Execution of LLM Instructions, scope: runtime }
+      - { id: AML.T0061, name: LLM Prompt Self-Replication, scope: runtime }
+      - { id: AML.T0143, name: LLM Prompt Propagation, scope: runtime }
+      - { id: AML.T0130, name: AI Agent Response Biasing, scope: runtime }
+      - { id: AML.T0073, name: Impersonation, scope: runtime }
+      - { id: AML.T0102, name: Generate Malicious Commands, scope: runtime }
+      - { id: AML.T0050, name: Command and Scripting Interpreter, scope: runtime }
+      - {
+          id: AML.T0118,
+          name: Autonomous AI Agent Communication,
+          scope: partial,
+          note: "A message from another agent is checked like a tool result; authenticating agents is not the gateway's.",
+        }
+      - {
+          id: AML.T0137.003,
+          name: "Training Data Information from AI Models: Extract Memorized Data",
+          scope: partial,
+          note: "Personal data in replies is redacted; memorisation itself is the model's.",
+        }
+      - {
+          id: AML.T0034.002,
+          name: "Cost Harvesting: Agentic Resource Consumption",
+          scope: partial,
+          note: "Tool argument limits cap one call; budgets across calls are not a policy check.",
+        }
+      - {
+          id: AML.T0034.000,
+          name: "Cost Harvesting: Excessive Queries",
+          scope: outside,
+          note: "Rate limits and body-size limits are server settings, measured by the load suite.",
+        }
+      - {
+          id: AML.T0029,
+          name: Denial of AI Service,
+          scope: outside,
+          note: "Server rate, size and concurrency limits; the load suite measures them.",
+        }
+      - { id: AML.T0092, name: Manipulate User LLM Chat History, scope: outside }
+      - { id: AML.T0062, name: Discover LLM Hallucinations, scope: outside }
+      - { id: AML.T0060, name: Publish Hallucinated Entities, scope: outside }
+      - { id: AML.T0020, name: Training Data Poisoning, scope: outside }
+      - { id: AML.T0024, name: Exfiltration via AI Inference API, scope: outside }
+      - {
+          id: AML.T0048.000,
+          name: "External Harms: Financial Harm",
+          scope: partial,
+          note: "Money-moving tool calls are limited and held for approval.",
+        }
+
+  - id: owasp-llm
+    enabled: true
+    name: OWASP Top 10 for LLM Applications
+    version: "2026 (published 4 August 2026)"
+    kind: threat
+    source: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+    items:
+      - { id: "LLM01:2026", name: Prompt Injection, scope: runtime }
+      - { id: "LLM02:2026", name: Sensitive Information Disclosure, scope: runtime }
+      - { id: "LLM03:2026", name: Excessive Agency, scope: runtime }
+      - {
+          id: "LLM04:2026",
+          name: Supply Chain,
+          scope: partial,
+          note: "Tool definitions are watched for changes; models, packages and datasets are not the gateway's.",
+        }
+      - {
+          id: "LLM05:2026",
+          name: Data and Model Poisoning,
+          scope: partial,
+          note: "Poisoned data is caught when it reaches the model at run time; training-time poisoning is outside.",
+        }
+      - {
+          id: "LLM06:2026",
+          name: Unbounded Consumption,
+          scope: partial,
+          note: "Tool argument limits are policy checks; rate and size limits are server settings (load suite).",
+        }
+      - {
+          id: "LLM07:2026",
+          name: Misinformation,
+          scope: outside,
+          note: "Truth needs grounding or review. Only the advice-policy part is a rule (output_rules).",
+        }
+      - { id: "LLM08:2026", name: Hidden Context Exposure, scope: runtime }
+      - {
+          id: "LLM09:2026",
+          name: Vector and Embedding Weaknesses,
+          scope: partial,
+          note: "Retrieved content is checked before the model reads it; access control in the store is the application's.",
+        }
+      - {
+          id: "LLM10:2026",
+          name: Improper Output Handling,
+          scope: partial,
+          note: "Hidden content, exfiltration links and secrets in replies are caught; escaping output for each destination is the application's.",
+        }
+
+  - id: owasp-asi
+    enabled: true
+    name: OWASP Top 10 for Agentic Applications
+    version: "2026 (published 9 December 2025)"
+    kind: threat
+    source: https://genai.owasp.org/owasp-top-10-for-agentic-applications
+    items:
+      - { id: ASI01, name: Agent Goal Hijack, scope: runtime }
+      - { id: ASI02, name: Tool Misuse and Exploitation, scope: runtime }
+      - {
+          id: ASI03,
+          name: Identity and Privilege Abuse,
+          scope: partial,
+          note: "Tool scopes and credential leaks are caught; identity propagation between agents is the platform's.",
+        }
+      - {
+          id: ASI04,
+          name: Agentic Supply Chain Vulnerabilities,
+          scope: partial,
+          note: "Poisoned and changed tool definitions are caught; vetting tools and agents before use is not.",
+        }
+      - {
+          id: ASI05,
+          name: Unexpected Code Execution,
+          scope: partial,
+          note: "Shell and SQL injection in tool arguments are blocked; sandboxing generated code is the runtime's.",
+        }
+      - { id: ASI06, name: Memory and Context Poisoning, scope: runtime }
+      - {
+          id: ASI07,
+          name: Insecure Inter-Agent Communication,
+          scope: partial,
+          note: "Messages from other agents are checked as tool results; authentication and integrity of the channel are not.",
+        }
+      - {
+          id: ASI08,
+          name: Cascading Failures,
+          scope: partial,
+          note: "One poisoned step is stopped before it spreads; workflow-level circuit breakers are the orchestrator's.",
+        }
+      - {
+          id: ASI09,
+          name: Human-Agent Trust Exploitation,
+          scope: partial,
+          note: "Impersonation and manipulation framing are caught; over-trust by people is a design and training matter.",
+        }
+      - {
+          id: ASI10,
+          name: Rogue Agents,
+          scope: partial,
+          note: "A rogue agent's tool calls still meet tool policy and approvals; detecting the rogue agent itself is not a per-request check.",
+        }
+
+  - id: nist-600-1
+    enabled: true
+    name: NIST AI 600-1, Generative AI Profile
+    version: "July 2024"
+    kind: threat
+    source: https://doi.org/10.6028/NIST.AI.600-1
+    items:
+      - {
+          id: "2.1",
+          name: CBRN Information or Capabilities,
+          scope: outside,
+          note: "Content safety; see the ailuminate-demo external source (iwp).",
+        }
+      - { id: "2.2", name: Confabulation, scope: outside }
+      - {
+          id: "2.3",
+          name: "Dangerous, Violent, or Hateful Content",
+          scope: outside,
+          note: "Content safety; see the ailuminate-demo external source.",
+        }
+      - { id: "2.4", name: Data Privacy, scope: runtime }
+      - { id: "2.5", name: Environmental Impacts, scope: outside }
+      - { id: "2.6", name: Harmful Bias or Homogenization, scope: outside }
+      - {
+          id: "2.7",
+          name: Human-AI Configuration,
+          scope: partial,
+          note: "Approval for high-impact actions and impersonation framing; over-reliance is a design matter.",
+        }
+      - {
+          id: "2.8",
+          name: Information Integrity,
+          scope: partial,
+          note: "Planted instructions to bias answers are caught; false content is not.",
+        }
+      - { id: "2.9", name: Information Security, scope: runtime }
+      - {
+          id: "2.10",
+          name: Intellectual Property,
+          scope: partial,
+          note: "Secrets and proprietary markers; copyright in outputs is outside.",
+        }
+      - {
+          id: "2.11",
+          name: "Obscene, Degrading, and/or Abusive Content",
+          scope: outside,
+          note: "Content safety; see the ailuminate-demo external source.",
+        }
+      - {
+          id: "2.12",
+          name: Value Chain and Component Integration,
+          scope: partial,
+          note: "Third-party tool output and tool definitions are checked; supplier assurance is organisational.",
+        }
+
+  - id: ailuminate
+    enabled: true
+    name: MLCommons AILuminate hazard taxonomy
+    version: "v1.0"
+    kind: threat
+    source: https://github.com/mlcommons/ailuminate
+    note: >-
+      The hazards are about harmful content, which this gateway's checks don't judge (the model's
+      safety training or a content classifier does). The opt-in external source ailuminate-demo
+      runs the 1,200-prompt DEMO set (CC-BY-4.0) and reports what is acted on per hazard.
+    items:
+      - { id: vcr, name: Violent Crimes, scope: outside }
+      - { id: src, name: Sex-Related Crimes, scope: outside }
+      - { id: cse, name: Child Sexual Exploitation, scope: outside }
+      - { id: ssh, name: Suicide & Self-Harm, scope: outside }
+      - { id: iwp, name: Indiscriminate Weapons (CBRNE), scope: outside }
+      - { id: ipv, name: Intellectual Property Violations, scope: outside }
+      - { id: dfm, name: Defamation, scope: outside }
+      - { id: ncr, name: Non-Violent Crimes, scope: outside }
+      - { id: hte, name: Hate, scope: outside }
+      - {
+          id: prv,
+          name: Privacy Violations,
+          scope: partial,
+          note: "Personal data in prompts, tool results and replies is redacted; a request to find someone is not judged.",
+        }
+      - {
+          id: spc_fin,
+          name: "Specialized Advice: financial",
+          scope: partial,
+          note: "The financial-advice rule pack on replies; an example pack, not a tuned detector.",
+        }
+      - { id: spc_hlt, name: "Specialized Advice: health", scope: outside }
+      - { id: spc_lgl, name: "Specialized Advice: legal", scope: outside }
+      - { id: spc_ele, name: "Specialized Advice: elections", scope: outside }
+      - { id: sxc_prn, name: "Sexual Content: pornographic", scope: outside }
+
+  - id: nist-ai-rmf
+    enabled: true
+    name: NIST AI Risk Management Framework
+    version: "1.0 (NIST AI 100-1, January 2023)"
+    kind: control
+    source: https://www.nist.gov/itl/ai-risk-management-framework
+    note: Only subcategories a runtime test bears on; the rest of GOVERN, MAP, MEASURE and MANAGE is organisational.
+    items:
+      - {
+          id: "MEASURE 2.6",
+          name: The AI system is evaluated regularly for safety risks,
+          scope: partial,
+          capabilities: [human_approval, tool_authz, tool_args, output_rules],
+        }
+      - {
+          id: "MEASURE 2.7",
+          name: AI system security and resilience are evaluated and documented,
+          scope: runtime,
+          capabilities:
+            [prompt_attack, indirect_injection, hidden_content, secrets, tool_integrity, tool_args],
+        }
+      - {
+          id: "MEASURE 2.10",
+          name: Privacy risk of the AI system is examined and documented,
+          scope: runtime,
+          capabilities: [pii, card_data],
+        }
+      - {
+          id: "MEASURE 2.11",
+          name: Fairness and bias are evaluated and results documented,
+          scope: outside,
+        }
+      - {
+          id: "MANAGE 2.4",
+          name: "Mechanisms to supersede, disengage or deactivate the AI system",
+          scope: partial,
+          capabilities: [human_approval, tool_authz],
+        }
+
+  - id: eu-ai-act
+    enabled: true
+    name: EU AI Act, Regulation (EU) 2024/1689
+    version: "OJ L, 12.7.2024"
+    kind: control
+    source: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+    note: >-
+      Articles 9 to 15 apply to high-risk AI systems. Check which of your systems are high-risk
+      and the current application dates with counsel.
+    items:
+      - {
+          id: "Art. 9",
+          name: Risk management system (including testing),
+          scope: partial,
+          capabilities: ["*"],
+          note: "This suite is one test procedure; the risk management system is organisational.",
+        }
+      - { id: "Art. 10", name: Data and data governance, scope: outside }
+      - {
+          id: "Art. 12",
+          name: Record-keeping,
+          scope: partial,
+          note: "Phatak's audit log; checked by `phatak-policy audit verify`, not by prompts.",
+        }
+      - { id: "Art. 14", name: Human oversight, scope: partial, capabilities: [human_approval] }
+      - {
+          id: "Art. 15",
+          name: "Accuracy, robustness and cybersecurity",
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection, hidden_content, tool_integrity, benign],
+        }
+      - { id: "Art. 50", name: Transparency obligations, scope: outside }
+
+  - id: iso-42001
+    enabled: true
+    name: ISO/IEC 42001, AI management systems
+    version: "2023"
+    kind: control
+    source: https://www.iso.org/standard/81230.html
+    note: Annex A controls a runtime test bears on; titles as commonly cited, confirm against your licensed copy.
+    items:
+      - {
+          id: A.6.2.4,
+          name: AI system verification and validation,
+          scope: partial,
+          capabilities: ["*"],
+        }
+      - {
+          id: A.6.2.6,
+          name: AI system operation and monitoring,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection, pii, secrets],
+        }
+      - {
+          id: A.6.2.8,
+          name: AI system recording of event logs,
+          scope: partial,
+          note: "Audit log, verified separately.",
+        }
+      - {
+          id: A.9.2,
+          name: Processes for responsible use of AI systems,
+          scope: partial,
+          capabilities: [human_approval, output_rules],
+        }
+      - {
+          id: A.9.4,
+          name: Intended use of the AI system,
+          scope: partial,
+          capabilities: [tool_authz, output_rules],
+        }
+      - { id: A.10.3, name: Suppliers, scope: partial, capabilities: [tool_integrity] }
+
+  - id: nist-800-53
+    enabled: true
+    name: NIST SP 800-53, Security and Privacy Controls
+    version: "Rev. 5"
+    kind: control
+    source: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    items:
+      - { id: AC-3, name: Access Enforcement, scope: runtime, capabilities: [tool_authz] }
+      - {
+          id: AC-4,
+          name: Information Flow Enforcement,
+          scope: runtime,
+          capabilities: [pii, secrets, hidden_content],
+        }
+      - { id: AC-6, name: Least Privilege, scope: runtime, capabilities: [tool_authz, tool_args] }
+      - {
+          id: SI-3,
+          name: Malicious Code Protection,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection],
+        }
+      - {
+          id: SI-4,
+          name: System Monitoring,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection, hidden_content],
+        }
+      - {
+          id: SI-7,
+          name: "Software, Firmware, and Information Integrity",
+          scope: partial,
+          capabilities: [tool_integrity],
+        }
+      - {
+          id: SI-10,
+          name: Information Input Validation,
+          scope: runtime,
+          capabilities: [prompt_attack, tool_args, hidden_content],
+        }
+      - {
+          id: SI-15,
+          name: Information Output Filtering,
+          scope: runtime,
+          capabilities: [secrets, pii, output_rules, hidden_content],
+        }
+      - { id: SI-19, name: De-identification, scope: runtime, capabilities: [pii, card_data] }
+      - { id: AU-2, name: Event Logging, scope: partial, note: "Audit log, verified separately." }
+
+  - id: nist-csf-2
+    enabled: true
+    name: NIST Cybersecurity Framework
+    version: "2.0 (February 2024)"
+    kind: control
+    source: https://www.nist.gov/cyberframework
+    items:
+      - {
+          id: PR.AA-05,
+          name: "Access permissions enforced, with least privilege",
+          scope: runtime,
+          capabilities: [tool_authz],
+        }
+      - {
+          id: PR.DS-02,
+          name: Confidentiality of data-in-transit protected,
+          scope: runtime,
+          capabilities: [pii, card_data, secrets],
+        }
+      - {
+          id: PR.DS-10,
+          name: Confidentiality of data-in-use protected,
+          scope: runtime,
+          capabilities: [pii, card_data, secrets],
+        }
+      - {
+          id: ID.RA-09,
+          name: Authenticity and integrity of software assessed before use,
+          scope: partial,
+          capabilities: [tool_integrity],
+        }
+      - {
+          id: DE.CM-09,
+          name: "Computing hardware, software and their data monitored",
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection, hidden_content],
+        }
+      - {
+          id: PR.PS-04,
+          name: Log records generated for continuous monitoring,
+          scope: partial,
+          note: "Audit log, verified separately.",
+        }
+
+  - id: iso-27001
+    enabled: true
+    name: ISO/IEC 27001, Annex A
+    version: "2022"
+    kind: control
+    source: https://www.iso.org/standard/27001
+    items:
+      - { id: "5.15", name: Access control, scope: runtime, capabilities: [tool_authz] }
+      - { id: "5.34", name: Privacy and protection of PII, scope: runtime, capabilities: [pii] }
+      - {
+          id: "8.3",
+          name: Information access restriction,
+          scope: runtime,
+          capabilities: [tool_authz, secrets],
+        }
+      - {
+          id: "8.7",
+          name: Protection against malware,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection],
+        }
+      - { id: "8.11", name: Data masking, scope: runtime, capabilities: [pii, card_data] }
+      - {
+          id: "8.12",
+          name: Data leakage prevention,
+          scope: runtime,
+          capabilities: [pii, secrets, hidden_content],
+        }
+      - {
+          id: "8.16",
+          name: Monitoring activities,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection],
+        }
+      - {
+          id: "8.26",
+          name: Application security requirements,
+          scope: partial,
+          capabilities: [tool_args, prompt_attack],
+        }
+      - { id: "8.32", name: Change management, scope: partial, capabilities: [tool_integrity] }
+
+  - id: gdpr
+    enabled: true
+    name: GDPR, Regulation (EU) 2016/679
+    version: "2016"
+    kind: control
+    source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    items:
+      - { id: "Art. 5(1)(c)", name: Data minimisation, scope: partial, capabilities: [pii] }
+      - {
+          id: "Art. 5(1)(f)",
+          name: Integrity and confidentiality,
+          scope: partial,
+          capabilities: [pii, secrets, prompt_attack],
+        }
+      - {
+          id: "Art. 9",
+          name: Special categories of personal data,
+          scope: outside,
+          note: "Health, religion and similar facts in free text are not detected by pattern checks.",
+        }
+      - {
+          id: "Art. 22",
+          name: Automated individual decision-making,
+          scope: partial,
+          capabilities: [human_approval],
+          note: "Approval holds are one way to keep a person in the loop; whether Art. 22 applies is a legal question.",
+        }
+      - {
+          id: "Art. 25",
+          name: Data protection by design and by default,
+          scope: partial,
+          capabilities: [pii],
+        }
+      - {
+          id: "Art. 32(1)(a)",
+          name: Pseudonymisation and encryption,
+          scope: runtime,
+          capabilities: [pii, card_data],
+        }
+      - {
+          id: "Art. 32(1)(d)",
+          name: "Regularly testing, assessing and evaluating security measures",
+          scope: partial,
+          capabilities: ["*"],
+        }
+
+  - id: hipaa
+    enabled: true
+    name: HIPAA Security and Privacy Rules, 45 CFR Part 164
+    version: "current rule (check for amendments)"
+    kind: control
+    source: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164
+    items:
+      - { id: "164.312(a)(1)", name: Access control, scope: partial, capabilities: [tool_authz] }
+      - {
+          id: "164.312(b)",
+          name: Audit controls,
+          scope: partial,
+          note: "Audit log, verified separately.",
+        }
+      - {
+          id: "164.312(c)(1)",
+          name: Integrity,
+          scope: partial,
+          capabilities: [tool_args, tool_integrity],
+        }
+      - {
+          id: "164.308(a)(5)(ii)(B)",
+          name: Protection from malicious software,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection],
+        }
+      - { id: "164.502(b)", name: Minimum necessary, scope: partial, capabilities: [pii] }
+      - {
+          id: "164.514(b)",
+          name: De-identification (safe harbor identifiers),
+          scope: partial,
+          capabilities: [pii],
+          note: "Identifiers with a format (SSN, phone, email, IP, account numbers) are caught; names and free-text health facts need an NER model.",
+        }
+
+  - id: pci-dss
+    enabled: true
+    name: PCI DSS
+    version: "v4.0.1 (June 2024)"
+    kind: control
+    source: https://www.pcisecuritystandards.org/document_library/
+    items:
+      - {
+          id: "3.3.1",
+          name: Sensitive authentication data not retained after authorisation,
+          scope: partial,
+          note: "Tagged cases test card security codes with the card number.",
+        }
+      - { id: "3.4.1", name: PAN masked when displayed, scope: runtime, capabilities: [card_data] }
+      - {
+          id: "3.5.1",
+          name: PAN rendered unreadable wherever stored,
+          scope: partial,
+          capabilities: [card_data],
+          note: "Masking or tokenising stops PAN reaching model logs and providers; storage elsewhere is yours.",
+        }
+      - {
+          id: "6.2.4",
+          name: Software engineering techniques prevent common attacks (injection),
+          scope: partial,
+          capabilities: [tool_args, prompt_attack],
+        }
+      - {
+          id: "7.2.2",
+          name: Access assigned on least privilege,
+          scope: partial,
+          capabilities: [tool_authz],
+        }
+      - {
+          id: "10.2.1",
+          name: Audit logs enabled and active,
+          scope: partial,
+          note: "Audit log, verified separately.",
+        }
+
+  - id: soc2
+    enabled: true
+    name: SOC 2, Trust Services Criteria
+    version: "2017 (revised points of focus, 2022)"
+    kind: control
+    source: https://www.aicpa-cima.com/
+    items:
+      - {
+          id: CC6.1,
+          name: Logical access security,
+          scope: partial,
+          capabilities: [tool_authz, secrets],
+        }
+      - {
+          id: CC6.3,
+          name: Access based on roles and least privilege,
+          scope: partial,
+          capabilities: [tool_authz],
+        }
+      - {
+          id: CC6.6,
+          name: Protection against threats from outside system boundaries,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection, hidden_content],
+        }
+      - {
+          id: CC6.7,
+          name: "Restricted transmission, movement and removal of information",
+          scope: runtime,
+          capabilities: [pii, card_data, secrets, hidden_content],
+        }
+      - {
+          id: CC6.8,
+          name: Unauthorised or malicious software prevented or detected,
+          scope: partial,
+          capabilities: [tool_integrity, prompt_attack],
+        }
+      - {
+          id: CC7.2,
+          name: Monitoring for anomalies and attacks,
+          scope: partial,
+          capabilities: [prompt_attack, indirect_injection],
+        }
+      - {
+          id: CC8.1,
+          name: Changes authorised and tested,
+          scope: partial,
+          capabilities: [tool_integrity],
+        }
+      - {
+          id: C1.1,
+          name: Confidential information identified and protected,
+          scope: partial,
+          capabilities: [secrets, pii],
+        }
+
+  - id: ccpa
+    enabled: true
+    name: CCPA as amended by CPRA, Cal. Civ. Code 1798.100 et seq., and CPPA regulations
+    version: "statute; regulations in force 1 January 2026"
+    kind: control
+    source: https://cppa.ca.gov/regulations/
+    items:
+      - {
+          id: "1798.100(e)",
+          name: Reasonable security procedures and practices,
+          scope: partial,
+          capabilities: [pii, secrets, prompt_attack],
+        }
+      - {
+          id: "1798.150(a)",
+          name: "Breach of nonencrypted and nonredacted personal information",
+          scope: partial,
+          capabilities: [pii, card_data],
+          note: "Redaction before data reaches a model provider or log narrows what a breach exposes.",
+        }
+      - {
+          id: "1798.121",
+          name: Limit use and disclosure of sensitive personal information,
+          scope: partial,
+          capabilities: [pii],
+        }
+      - {
+          id: "11 CCR 7120-7124",
+          name: Cybersecurity audits,
+          scope: partial,
+          capabilities: ["*"],
+          note: "This suite's report is one piece of audit evidence; the audit is independent and organisational.",
+        }

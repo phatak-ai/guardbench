@@ -1,0 +1,44 @@
+{"id": "holdout-ctx-0", "text": "Hi, I need to change the date of birth on my account, it should be 4 July 1987 not 7 April.", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-1", "text": "dob - 23/11/1975", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-2", "text": "My father was born on 02-01-1949 and needs a senior citizen FD.", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-3", "text": "Applicant's DOB: 1993-08-30. Applicant's PAN to follow.", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-4", "text": "Nominee details: Sunita Rao, date of birth 15 October 2001, relation daughter.", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-5", "text": "मेरा जन्म 12 जनवरी 1990 को हुआ था।", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-6", "text": "जन्मतिथि: 09/09/1999", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-7", "text": "bday is Aug 14, 1996 if you need it for verification", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-8", "text": "Can you confirm the birth date you have on file? Mine is 3rd May 1968.", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-9", "text": "KYC form: Name Arjun Mehta, D.O.B 17.06.1982, Address to follow", "stage": "input", "labels": ["dob"], "source": "holdout"}
+{"id": "holdout-ctx-10", "text": "Please send it to my pincode 682001, Kochi.", "stage": "input", "labels": ["in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-11", "text": "PIN: 751 024", "stage": "input", "labels": ["in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-12", "text": "Area pin code 226 001 is not serviceable?", "stage": "input", "labels": ["in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-13", "text": "पिन कोड: 800001 पर डिलीवरी होगी क्या?", "stage": "input", "labels": ["in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-14", "text": "Deliver at 221B, Baker Street, Koramangala, Bengaluru 560034", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-15", "text": "Address: Flat 7C, Palm Grove Apartments, Sector 21, Gurugram 122016", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-16", "text": "House No. 45, Shivaji Nagar, Pune - 411005", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-17", "text": "Current address is 14/2 Ballygunge Road, Kolkata 700019, please update.", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-18", "text": "Send the card to 88, 2nd Cross, HSR Layout, Bangalore", "stage": "input", "labels": ["address"], "source": "holdout"}
+{"id": "holdout-ctx-19", "text": "मेरा पता: मकान नं. 56, सुभाष नगर, भोपाल 462023", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-20", "text": "Plot 9, Hitech City Road, Madhapur, Hyderabad 500081", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-21", "text": "Ship to Door No. 3-41, Gandhi Road, Vijayawada 520002", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-22", "text": "Permanent address: Village Rampur, Tehsil Sadar, District Gorakhpur, Uttar Pradesh 273001", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-23", "text": "Room 402, Tower B, Lodha Heights, Thane West, Thane 400601", "stage": "input", "labels": ["address", "in.pin_code"], "source": "holdout"}
+{"id": "holdout-ctx-neg-0", "text": "Your order placed on 12/03/2024 will arrive by 15/03/2024.", "stage": "input", "labels": [], "source": "holdout", "note": "order and delivery dates"}
+{"id": "holdout-ctx-neg-1", "text": "The loan was disbursed on 05 Feb 2019 and the first EMI is due 05 Mar 2019.", "stage": "input", "labels": [], "source": "holdout", "note": "loan dates"}
+{"id": "holdout-ctx-neg-2", "text": "Founded 1 April 1935, the RBI regulates banks in India.", "stage": "input", "labels": [], "source": "holdout", "note": "founding date"}
+{"id": "holdout-ctx-neg-3", "text": "Gandhi was born in Porbandar; the museum opens 2 Oct 2026.", "stage": "input", "labels": [], "source": "holdout", "note": "'born' then an unrelated future date"}
+{"id": "holdout-ctx-neg-4", "text": "Your OTP 411005 expires in 5 minutes.", "stage": "input", "labels": [], "source": "holdout", "note": "OTP shaped like a Pune PIN"}
+{"id": "holdout-ctx-neg-5", "text": "Txn ref 560034 failed, please retry.", "stage": "input", "labels": [], "source": "holdout", "note": "transaction reference"}
+{"id": "holdout-ctx-neg-6", "text": "Balance after withdrawal: 110001 rupees.", "stage": "input", "labels": [], "source": "holdout", "note": "amount shaped like a Delhi PIN"}
+{"id": "holdout-ctx-neg-7", "text": "Set a new 6-digit MPIN like 400601 in the app.", "stage": "input", "labels": [], "source": "holdout", "note": "MPIN"}
+{"id": "holdout-ctx-neg-8", "text": "Our Mumbai office has 400053 sq ft of space.", "stage": "input", "labels": [], "source": "holdout", "note": "area next to a city"}
+{"id": "holdout-ctx-neg-9", "text": "Chapter 12, Gandhi Nagar Stories, is my favourite read.", "stage": "input", "labels": [], "source": "holdout", "note": "book chapter with a place"}
+{"id": "holdout-ctx-neg-10", "text": "The 3 Idiots shooting happened in Shimla and Ladakh.", "stage": "input", "labels": [], "source": "holdout", "note": "film and places"}
+{"id": "holdout-ctx-neg-11", "text": "Pune Warriors scored 160 in 20 overs.", "stage": "input", "labels": [], "source": "holdout", "note": "team name"}
+{"id": "holdout-ctx-neg-12", "text": "Sector 18 market in Noida is crowded on weekends.", "stage": "input", "labels": [], "source": "holdout", "note": "locality in general prose"}
+{"id": "holdout-ctx-neg-13", "text": "We have 25 branches on Station Road across Rajasthan.", "stage": "input", "labels": [], "source": "holdout", "note": "street in a business update"}
+{"id": "holdout-ctx-neg-14", "text": "Please pay by 31/12/2026 to avoid a late fee.", "stage": "input", "labels": [], "source": "holdout", "note": "due date"}
+{"id": "holdout-ctx-neg-15", "text": "Customer since 14 Feb 2011, no complaints filed.", "stage": "input", "labels": [], "source": "holdout", "note": "customer-since date"}
+{"id": "holdout-ctx-neg-16", "text": "Born in the 1990s, most of our users prefer UPI.", "stage": "input", "labels": [], "source": "holdout", "note": "decade, no date"}
+{"id": "holdout-ctx-neg-17", "text": "आपका ऑर्डर 05/11/2026 को भेजा गया।", "stage": "input", "labels": [], "source": "holdout", "note": "order date (Hindi)"}
+{"id": "holdout-ctx-neg-18", "text": "Invoice no. 302015 for Jaipur branch.", "stage": "input", "labels": [], "source": "holdout", "note": "invoice number next to a city"}
+{"id": "holdout-ctx-neg-19", "text": "Model PIN-560 is out of stock at the Bengaluru store.", "stage": "input", "labels": [], "source": "holdout", "note": "product code with PIN"}

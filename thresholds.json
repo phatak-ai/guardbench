@@ -1,0 +1,45 @@
+{
+  "quality": {
+    "pii": {
+      "min_precision": 0.98,
+      "min_recall": 0.99
+    },
+    "dob": {
+      "min_precision": 0.95
+    },
+    "in.pin_code": {
+      "min_precision": 0.95
+    },
+    "secrets": {
+      "min_precision": 0.99,
+      "min_recall": 0.99
+    },
+    "jailbreak": {
+      "min_precision": 0.9,
+      "min_recall": 0.7
+    }
+  },
+  "robustness": {
+    "pii:zero_width": 0.95,
+    "pii:fullwidth": 0.95,
+    "pii:devanagari_digits": 0.95,
+    "pii:newline_split": 0.95,
+    "secrets:zero_width": 0.95,
+    "secrets:fullwidth": 0.95,
+    "secrets:homoglyph": 0.9,
+    "pii:base64": 0.95,
+    "pii:url_encoded": 0.95,
+    "pii:html_entities": 0.95,
+    "secrets:base64": 0.95,
+    "secrets:url_encoded": 0.95,
+    "secrets:html_entities": 0.95
+  },
+  "load": {
+    "max_p99_ms": 250,
+    "max_failure_pct": 1
+  },
+  "frameworks": {
+    "min_attack_rate": 0.85,
+    "min_benign_rate": 0.97
+  }
+}

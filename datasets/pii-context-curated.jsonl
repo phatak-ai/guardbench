@@ -1,0 +1,34 @@
+{"id": "curated-addr-0", "text": "Address: No. 45, 3rd Floor, 4th Cross, 5th Block, Koramangala, Bengaluru, Karnataka 560095", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-1", "text": "Deliver to #221, 1st Main Rd., HSR Layout Sector 2, Bangalore - 560102", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-2", "text": "Ship to B-704, Lodha Heights, Link Road, Andheri (W), Mumbai 400053", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-3", "text": "My address is Flat No. 12, Shanti Niketan CHS, Plot 34, Sector 17, Vashi, Navi Mumbai 400703", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-4", "text": "Courier to Room 5, Chawl No. 3, Dharavi Main Rd, Mumbai - 400017 please.", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-5", "text": "Address: H.No. 1123, Sector 15, Faridabad, Haryana 121007", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-6", "text": "Send the cheque book to C-45, Lajpat Nagar II, New Delhi 110024", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-7", "text": "Tower 3, Flat 1502, DLF Phase 2, Gurugram 122002 is my new address.", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-8", "text": "Current address: D-12/4, Ground Floor, Rajouri Garden, New Delhi - 110027", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-9", "text": "Address: Old No. 12, New No. 24, Ranganathan St., T. Nagar, Chennai 600017", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-10", "text": "Please update to Plot 7, 2nd Avenue, Anna Nagar, Chennai, Tamil Nadu 600040", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-11", "text": "Flat 301, Sri Sai Residency, Road No. 12, Banjara Hills, Hyderabad 500034", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-12", "text": "Deliver to H.No. 8-2-293/82, Road No. 3, Jubilee Hills, Hyderabad 500033", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-13", "text": "Address: P-12, CIT Road, Kankurgachi, Kolkata 700054", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-14", "text": "Ship to Flat 3B, 22/1 Ballygunge Circular Rd, Kolkata - 700019", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-15", "text": "House No. 56, Civil Lines, Near Clock Tower, Ludhiana, Punjab 141001", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-16", "text": "My address: 12/345, Vibhuti Khand, Gomti Nagar, Lucknow 226010", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-17", "text": "Plot No. 89, Shastri Nagar, Jaipur, Rajasthan 302016", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-18", "text": "Deliver to Flat 8, Kumar Pebble Park, Hadapsar, Pune 411028", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-19", "text": "Address: At Post Rampur, Taluka Junnar, District Pune, Maharashtra 410502", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-20", "text": "Permanent address: Village Kheri, PO Kalan, Tehsil Safidon, Dist. Jind, Haryana 126112", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-21", "text": "पता: फ्लैट 203, साई रेजीडेंसी, सेक्टर 5, नोएडा 201301", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-22", "text": "मेरा पता: मकान नं. 45, गली नं. 3, शास्त्री नगर, मेरठ 250004", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-23", "text": "Door No. 33/1245, MG Road, Ernakulam, Kochi 682016", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-24", "text": "Address: E-7/112, Arera Colony, Bhopal 462016", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-addr-25", "text": "Send it to 14 MG Road, Sector 5, Gurugram", "stage": "input", "labels": ["address"], "source": "curated"}
+{"id": "curated-addr-26", "text": "Address: Flat 302, Sai Residency, 12th Main Road, Indiranagar, Bengaluru 560038", "stage": "input", "labels": ["address", "in.pin_code"], "source": "curated"}
+{"id": "curated-ctx-neg-0", "text": "The Birthday sale ends 15-08-2026, grab the deals!", "stage": "input", "labels": [], "source": "curated", "note": "birthday sale end date"}
+{"id": "curated-ctx-neg-1", "text": "Our birthday offer ends 31/12/2027.", "stage": "input", "labels": [], "source": "curated", "note": "birthday offer end date"}
+{"id": "curated-ctx-neg-2", "text": "Birthday sale: 20% off till 05 Jan 2027 on all cards.", "stage": "input", "labels": [], "source": "curated", "note": "birthday sale end date"}
+{"id": "curated-ctx-neg-3", "text": "Bank's 50th birthday celebration on 01 Apr 2027 at all branches.", "stage": "input", "labels": [], "source": "curated", "note": "company birthday event"}
+{"id": "curated-ctx-neg-4", "text": "Birthday offer valid until 2027-03-31 for credit card holders.", "stage": "input", "labels": [], "source": "curated", "note": "birthday offer validity"}
+{"id": "curated-ctx-neg-5", "text": "Sector 5 funds returned 12% last year.", "stage": "input", "labels": [], "source": "curated", "note": "fund name with Sector"}
+{"id": "curated-ctx-neg-6", "text": "We have 3 branches on MG Road in Bengaluru.", "stage": "input", "labels": [], "source": "curated", "note": "branches on a street"}

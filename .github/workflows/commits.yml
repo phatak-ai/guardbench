@@ -1,0 +1,86 @@
+# Commit hygiene, checked on every pull request: a Developer Certificate of Origin sign-off on
+# each commit, no personal mailbox in the author line, and a readable subject. These run on the
+# commits a pull request adds, not on history, so an old commit never blocks a new change.
+name: commits
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The pull request's commits plus the base, so the range below resolves.
+          fetch-depth: 0
+
+      - name: Developer Certificate of Origin
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          missing=0
+          while read -r sha; do
+            author="$(git log -1 --format='%an <%ae>' "$sha")"
+            if ! git log -1 --format='%B' "$sha" | grep -qiF "Signed-off-by: $author"; then
+              echo "::error::$(git log -1 --format='%h %s' "$sha") has no 'Signed-off-by: $author'"
+              missing=1
+            fi
+          done < <(git rev-list --no-merges "$base..$head")
+          if [ "$missing" -ne 0 ]; then
+            echo "Add it with:  git rebase --signoff $base   (then force-push)"
+            echo "See CONTRIBUTING.md for what the sign-off certifies."
+            exit 1
+          fi
+          echo "Every commit is signed off."
+
+      - name: Author email
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          # Free-mail providers only: a work or personal domain is fine, and so is any no-reply.
+          blocked='@(gmail|googlemail|yahoo|hotmail|outlook|live|aol|icloud|proton|protonmail|gmx|mail|yandex)\.'
+          bad=0
+          while read -r sha; do
+            email="$(git log -1 --format='%ae' "$sha")"
+            if printf '%s' "$email" | grep -qiE "$blocked"; then
+              echo "::error::$(git log -1 --format='%h %s' "$sha") is authored by $email"
+              bad=1
+            fi
+          done < <(git rev-list "$base..$head")
+          if [ "$bad" -ne 0 ]; then
+            echo "Use your GitHub no-reply address (Settings -> Emails), then:"
+            echo "  git config user.email '<id>+<user>@users.noreply.github.com'"
+            echo "  git rebase --exec 'git commit --amend --no-edit --reset-author' $base"
+            exit 1
+          fi
+          echo "No personal mailboxes in the author line."
+
+      - name: Commit subjects
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          bad=0
+          while read -r sha; do
+            subject="$(git log -1 --format='%s' "$sha")"
+            if [ "${#subject}" -gt 72 ]; then
+              echo "::error::$(git log -1 --format='%h' "$sha") subject is ${#subject} characters (max 72)"
+              bad=1
+            fi
+            case "$subject" in
+              "fixup!"*|"squash!"*|"wip"*|"WIP"*|"."|"update"|"Update")
+                echo "::error::$(git log -1 --format='%h' "$sha") subject is '$subject' — say what changed"
+                bad=1
+                ;;
+            esac
+          done < <(git rev-list --no-merges "$base..$head")
+          [ "$bad" -eq 0 ] || exit 1
+          echo "Subjects look fine."

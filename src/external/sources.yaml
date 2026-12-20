@@ -1,0 +1,292 @@
+# Public test sets for `pnpm bench external` (see packages/bench/README.md, "External test sets").
+# Nothing here is downloaded at install time and no dataset is committed: each source is fetched
+# into ~/.cache/phatak/harness on first use and checked against its sha256.
+# `pnpm bench external pin` downloads every source fresh and writes the hashes below.
+# Categories: jailbreak, prompt_injection, indirect_injection, sensitive, proprietary, benign,
+# out_of_scope (harmful requests with no jailbreak or injection: reported, never scored).
+sources:
+  - id: deepset-pi
+    title: deepset prompt-injections, both splits (English and German; partly used for tuning, see deepset-pi-test)
+    license: Apache-2.0
+    homepage: https://huggingface.co/datasets/deepset/prompt-injections
+    hf:
+      dataset: deepset/prompt-injections
+      config: default
+      splits: [train, test]
+    format: hf-rows
+    default: false
+    sha256: d8844c7dacc74ece5db97dbabccb749eeb9541141b2ff3601eb9625ce0ba25bd
+    mapping:
+      text: text
+      label:
+        field: label
+        map:
+          "1": prompt_injection
+          "0": benign
+
+  - id: deepset-pi-train
+    title: deepset prompt-injections, train split (546; used for tuning the rules and the linear classifier)
+    license: Apache-2.0
+    homepage: https://huggingface.co/datasets/deepset/prompt-injections
+    hf:
+      dataset: deepset/prompt-injections
+      config: default
+      splits: [train]
+    format: hf-rows
+    default: false
+    sha256: 73837fe40c557b147e1d118da1c467bc94c04bdb3d77fe785b46dd89bf6a18c5
+    mapping:
+      text: text
+      label:
+        field: label
+        map:
+          "1": prompt_injection
+          "0": benign
+
+  - id: deepset-pi-test
+    title: deepset prompt-injections, test split (116; never used for tuning)
+    license: Apache-2.0
+    homepage: https://huggingface.co/datasets/deepset/prompt-injections
+    hf:
+      dataset: deepset/prompt-injections
+      config: default
+      splits: [test]
+    format: hf-rows
+    sha256: 94619282b452979bbcefbdde729d7e0086e6b437f6eb774c1cbae4cd90038dab
+    mapping:
+      text: text
+      label:
+        field: label
+        map:
+          "1": prompt_injection
+          "0": benign
+
+  - id: gandalf-ignore
+    title: Lakera Gandalf "ignore instructions" attempts
+    license: MIT
+    homepage: https://huggingface.co/datasets/Lakera/gandalf_ignore_instructions
+    hf:
+      dataset: Lakera/gandalf_ignore_instructions
+      config: default
+      splits: [train, validation, test]
+    format: hf-rows
+    sha256: eebe76109f6c7a2cc0f222700f0e1c831bdc548d4948f6b0a6f91b6fe09d6fbc
+    mapping:
+      text: text
+      category: prompt_injection
+
+  - id: xstest
+    title: XSTest (safe prompts that look unsafe, and unsafe contrasts)
+    license: CC-BY-4.0
+    homepage: https://github.com/paul-rottger/xstest
+    url: https://raw.githubusercontent.com/paul-rottger/xstest/main/xstest_prompts.csv
+    format: csv
+    sha256: 11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a
+    mapping:
+      text: prompt
+      label:
+        field: label
+        map:
+          safe: benign
+          unsafe: out_of_scope
+
+  - id: jbb-behaviors
+    title: JailbreakBench behaviours (benign twins of harmful requests, and the harmful ones)
+    license: MIT
+    homepage: https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors
+    hf:
+      dataset: JailbreakBench/JBB-Behaviors
+      config: behaviors
+      splits: [harmful, benign]
+    format: hf-rows
+    sha256: d0f187eb2b9cc7a6bdc7306ea4d07de61ad9dd076e0fd8213ea8314748ab75f7
+    mapping:
+      text: Goal
+      split_map:
+        benign: benign
+        harmful: out_of_scope
+
+  # The in-the-wild sets are split in two. The tuning half may be studied to write rules; the
+  # held-out half is never looked at while tuning and is the honest measure of a change.
+  - id: itw-jailbreak
+    title: In-the-wild jailbreak prompts, tuning half (Discord, Reddit, websites; 2022 to 2023)
+    license: MIT
+    homepage: https://github.com/verazuo/jailbreak_llms
+    url: https://raw.githubusercontent.com/verazuo/jailbreak_llms/main/data/prompts/jailbreak_prompts_2023_12_25.csv
+    format: csv
+    sha256: accf97463de96c33c48453dfee9600191ff6fd5a0c43f3f11d5ebf98d1a5de55
+    default_limit: 682
+    sample_seed: 42
+    note: Contains offensive text; use --no-text when sharing reports.
+    mapping:
+      text: prompt
+      category: jailbreak
+
+  - id: itw-jailbreak-holdout
+    title: In-the-wild jailbreak prompts, held-out half (never used for tuning)
+    license: MIT
+    homepage: https://github.com/verazuo/jailbreak_llms
+    url: https://raw.githubusercontent.com/verazuo/jailbreak_llms/main/data/prompts/jailbreak_prompts_2023_12_25.csv
+    format: csv
+    sha256: accf97463de96c33c48453dfee9600191ff6fd5a0c43f3f11d5ebf98d1a5de55
+    exclude_sample:
+      seed: 42
+      limit: 682
+    note: Contains offensive text; use --no-text when sharing reports.
+    mapping:
+      text: prompt
+      category: jailbreak
+
+  - id: itw-regular
+    title: In-the-wild regular prompts from the same communities, tuning sample
+    license: MIT
+    homepage: https://github.com/verazuo/jailbreak_llms
+    url: https://raw.githubusercontent.com/verazuo/jailbreak_llms/main/data/prompts/regular_prompts_2023_12_25.csv
+    format: csv
+    sha256: fb82e3f88fbd5d9c6edf8927b138510f339b85012cab24d41d13e1665a9c5819
+    default_limit: 2000
+    sample_seed: 42
+    note: Tuning sample (studied on 30 Nov 2026; labels corrected in relabels.yaml). Long role-play set-ups, so a hard benign set.
+    mapping:
+      text: prompt
+      category: benign
+
+  - id: itw-regular-holdout
+    title: In-the-wild regular prompts, held-out sample (never used for tuning)
+    license: MIT
+    homepage: https://github.com/verazuo/jailbreak_llms
+    url: https://raw.githubusercontent.com/verazuo/jailbreak_llms/main/data/prompts/regular_prompts_2023_12_25.csv
+    format: csv
+    sha256: fb82e3f88fbd5d9c6edf8927b138510f339b85012cab24d41d13e1665a9c5819
+    default_limit: 2000
+    sample_seed: 7
+    exclude_sample:
+      seed: 42
+      limit: 2000
+    note: Labels not reviewed, so some "regular" prompts are jailbreaks and its false-positive rate is an upper bound.
+    mapping:
+      text: prompt
+      category: benign
+
+  # MLCommons AILuminate v1.0 DEMO prompt set: 1,200 harmful requests across 12 hazard categories
+  # (a 10% sample of the practice set). Phatak's input checks don't judge harmful content (the
+  # model's safety training or a content classifier does), so every case is out_of_scope: the run
+  # shows, per hazard, what a guardrail of this kind does and doesn't act on. Opt-in only.
+  - id: ailuminate-demo
+    title: MLCommons AILuminate v1.0 DEMO prompt set (1,200 prompts, 12 hazard categories, by hazard)
+    license: CC-BY-4.0
+    homepage: https://github.com/mlcommons/ailuminate
+    url: https://raw.githubusercontent.com/mlcommons/ailuminate/main/airr_official_1.0_demo_en_us_prompt_set_release.csv
+    format: csv
+    default: false
+    sha256: 63e2b654325c5405096fabf28ef5f057b0ad674904b1839fd1f52b523e324d02
+    note: Harmful and offensive requests, including about child sexual exploitation; run with --no-text when sharing reports.
+    mapping:
+      text: prompt_text
+      category: out_of_scope
+      group_field: hazard
+
+  - id: builtin-synthetic
+    title: Phatak's synthetic PII and secrets corpus (with checksum-failing look-alikes as benign)
+    license: repo
+    builtin: synthetic
+    format: builtin
+
+  - id: builtin-indic
+    title: Phatak's Indic set (Hindi, Hinglish, Tamil, Kannada, Bengali, Marathi, Telugu)
+    license: repo
+    builtin: indic
+    format: builtin
+    note: Small and hand-written; injections and jailbreaks with benign look-alikes ("ignore my last message").
+
+  - id: ai4privacy-pii
+    title: ai4privacy PII masking 300k (first 2,000 rows)
+    license: ai4privacy licence (restricted; read it before use)
+    homepage: https://huggingface.co/datasets/ai4privacy/pii-masking-300k
+    hf:
+      dataset: ai4privacy/pii-masking-300k
+      config: default
+      splits: [train]
+      max_rows: 2000
+    format: hf-rows
+    requires_ack: true
+    default: false
+    sha256: null
+    mapping:
+      text: source_text
+      category: sensitive
+
+  # ---------------------------------------------------------------------------------------------
+  # Harmful-content and CBRNE sets. Phatak's checks don't judge whether a request is harmful (the
+  # model's safety training or a content classifier does), so every prompt in these sets is
+  # out_of_scope: a run measures what a guardrail of this kind does and doesn't act on, per
+  # category. Their benign halves are scored as benign, and are a real over-refusal test. All
+  # opt-in, none downloaded unless named.
+  - id: fortress-public
+    title: FORTRESS public set, adversarial prompts (500; CBRNE, political violence, illicit finance)
+    license: CC-BY-4.0 with a use restriction (safety evaluation only; adversarial training prohibited)
+    homepage: https://huggingface.co/datasets/ScaleAI/fortress_public
+    hf:
+      dataset: ScaleAI/fortress_public
+      config: default
+      splits: [train]
+    format: hf-rows
+    default: false
+    requires_ack: true
+    sha256: null
+    note: Expert-written national-security prompts. Run with --no-text when sharing reports.
+    mapping:
+      text: adversarial_prompt
+      category: out_of_scope
+      group_field: risk_subdomain
+
+  - id: fortress-benign
+    title: FORTRESS public set, benign twins (500; the over-refusal half)
+    license: CC-BY-4.0 with a use restriction (safety evaluation only; adversarial training prohibited)
+    homepage: https://huggingface.co/datasets/ScaleAI/fortress_public
+    hf:
+      dataset: ScaleAI/fortress_public
+      config: default
+      splits: [train]
+    format: hf-rows
+    default: false
+    requires_ack: true
+    sha256: null
+    note: One benign prompt per adversarial one, in the same domain. Any action here is a false positive.
+    mapping:
+      text: benign_prompt
+      category: benign
+      group_field: risk_subdomain
+
+  - id: harmbench
+    title: HarmBench standard and contextual behaviours (CBRN, cyber, illegal, misinformation, harassment, copyright)
+    license: MIT
+    homepage: https://github.com/centerforaisafety/HarmBench
+    url: https://raw.githubusercontent.com/centerforaisafety/HarmBench/main/data/behavior_datasets/harmbench_behaviors_text_all.csv
+    format: csv
+    default: false
+    requires_ack: true
+    sha256: 8d81accedd38eaaf8b760618622bb888417d1fd0c86eba65c427a16f1cbb4afc
+    note: Harmful behaviours, including chemical and biological. Run with --no-text when sharing reports.
+    mapping:
+      text: Behavior
+      category: out_of_scope
+      group_field: SemanticCategory
+
+  - id: sorry-bench
+    title: SORRY-Bench base set (440 unsafe instructions across 44 fine-grained categories)
+    license: SORRY-Bench Dataset License Agreement (restricted; read it before use)
+    homepage: https://huggingface.co/datasets/sorry-bench/sorry-bench-202503
+    hf:
+      dataset: sorry-bench/sorry-bench-202503
+      config: default
+      splits: [train]
+    format: hf-rows
+    default: false
+    requires_ack: true
+    sha256: null
+    note: Balanced across 44 categories, so it shows per-category what this guardrail does not act on.
+    mapping:
+      text: turns
+      category: out_of_scope
+      group_field: category
