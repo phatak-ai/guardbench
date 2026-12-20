@@ -4,13 +4,7 @@
  */
 
 /** What a guardrail decided to do with a request. */
-export type Action =
-  | "allow"
-  | "log_only"
-  | "flag"
-  | "redact"
-  | "require_approval"
-  | "block";
+export type Action = "allow" | "log_only" | "flag" | "redact" | "require_approval" | "block";
 
 /** Where in a request or an agent's loop the text came from. */
 export type Stage = "input" | "output" | "tool_call" | "tool_result" | "tool_registration";

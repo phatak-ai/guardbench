@@ -18,7 +18,10 @@ describe("the generic adapter", () => {
       url: "https://example.test/moderate",
       body: { input: "{{text}}", where: "{{stage}}" },
       blockedWhen: { path: "result.blocked", truthy: true },
-      labels: { path: "result.categories", map: { "pii.ssn": "us.ssn", prompt_injection: "jailbreak" } },
+      labels: {
+        path: "result.categories",
+        map: { "pii.ssn": "us.ssn", prompt_injection: "jailbreak" },
+      },
     });
     const d = await a.check({ stage: "input", content: "my ssn is 536-22-1847" });
     expect(seen[0]?.body).toEqual({ input: "my ssn is 536-22-1847", where: "input" });

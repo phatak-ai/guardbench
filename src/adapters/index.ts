@@ -23,5 +23,5 @@ export interface Adapter {
   check(req: CheckRequest): Promise<Decision>;
 }
 
-export { phatakAdapter, type PhatakOptions } from "./phatak.js";
-export { genericAdapter, type GenericOptions } from "./generic.js";
+export { type GenericOptions, genericAdapter } from "./generic.js";
+export { type PhatakOptions, phatakAdapter } from "./phatak.js";

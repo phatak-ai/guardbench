@@ -1,8 +1,8 @@
 import { type CaseRecord, categoryOf, clip } from "./cases.js";
 import type { Sample } from "./corpus.js";
-import type { Finding } from "./types.js";
 import { table } from "./report.js";
 import { prf } from "./stats.js";
+import type { Finding } from "./types.js";
 
 /** The policy detection quality is measured against: every detector on, nothing else. */
 export const QUALITY_POLICY = `

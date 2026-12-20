@@ -1,4 +1,5 @@
 ---
+
 name: New label or samples
 about: An entity type, attack family or framework the suite should cover
 title: ""

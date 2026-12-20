@@ -1,11 +1,18 @@
 /** guardbench: a guardrail benchmark that talks to the tool under test over HTTP. */
 export type { Adapter, CheckRequest } from "./adapters/index.js";
 export { genericAdapter, phatakAdapter } from "./adapters/index.js";
-export * from "./types.js";
-export { type Sample, syntheticCorpus, makePrompt } from "./corpus.js";
+export { makePrompt, type Sample, syntheticCorpus } from "./corpus.js";
 export { contextualCorpus } from "./corpus-context.js";
-export { curatedSamples, externalSamples, BUILTIN_DATASETS } from "./datasets.js";
-export { Rng } from "./rng.js";
+export { BUILTIN_DATASETS, curatedSamples, externalSamples } from "./datasets.js";
+export {
+  type FrameworkCase,
+  frameworksMarkdown,
+  httpFrameworkTarget,
+  loadFrameworkSuite,
+  runFrameworks,
+} from "./frameworks-core.js";
+export { gate, loadThresholds, type Thresholds } from "./gate.js";
+export { type LoadResult, loadMarkdown, runLoad } from "./load.js";
 export {
   adapterTarget,
   GROUPS,
@@ -17,13 +24,6 @@ export {
   qualityMarkdown,
   runQuality,
 } from "./quality.js";
+export { Rng } from "./rng.js";
 export { type RobustnessResult, robustnessMarkdown, runRobustness } from "./robustness.js";
-export {
-  type FrameworkCase,
-  frameworksMarkdown,
-  httpFrameworkTarget,
-  loadFrameworkSuite,
-  runFrameworks,
-} from "./frameworks-core.js";
-export { type LoadResult, loadMarkdown, runLoad } from "./load.js";
-export { gate, loadThresholds, type Thresholds } from "./gate.js";
+export * from "./types.js";

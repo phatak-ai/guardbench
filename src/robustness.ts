@@ -111,7 +111,11 @@ export interface RobustnessResult {
 }
 
 /** Detection rate on positive samples after each transform. */
-export async function runRobustness(target: QualityTarget, samples: Sample[], perGroup = 40): Promise<RobustnessResult> {
+export async function runRobustness(
+  target: QualityTarget,
+  samples: Sample[],
+  perGroup = 40,
+): Promise<RobustnessResult> {
   // Round-robin across labels so every entity type is represented, not just the first.
   const byLabel = new Map<string, Sample[]>();
   for (const s of samples) {

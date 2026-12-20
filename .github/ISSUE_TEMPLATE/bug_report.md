@@ -1,4 +1,5 @@
 ---
+
 name: Bug
 about: The harness itself misbehaves — a crash, a bad adapter, broken output
 title: ""

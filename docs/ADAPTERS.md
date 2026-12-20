@@ -42,7 +42,10 @@ import type { Adapter } from "guardbench/adapters";
 export const myAdapter: Adapter = {
   name: "my-guardrail",
   async check(req) {
-    const res = await fetch("https://...", { method: "POST", body: JSON.stringify({ text: req.content }) });
+    const res = await fetch("https://...", {
+      method: "POST",
+      body: JSON.stringify({ text: req.content }),
+    });
     const body = await res.json();
     return {
       action: body.blocked ? "block" : "allow",
