@@ -97,7 +97,7 @@ export function datasetSamples(path: string): Sample[] {
 }
 
 /** JSONL or CSV, as plain records. */
-function readRows(path: string): Array<Record<string, unknown>> {
+export function readRows(path: string): Array<Record<string, unknown>> {
   const raw = readFileSync(path, "utf8");
   if (!path.endsWith(".csv")) {
     return raw
