@@ -18,6 +18,7 @@ import {
 } from "./frameworks-core.js";
 import { gate, loadThresholds } from "./gate.js";
 import { loadMarkdown, runLoad, SCENARIOS } from "./load.js";
+import { probeMarkdown, readPrompts, runProbe } from "./probe.js";
 import { adapterTarget, QUALITY_POLICY, qualityMarkdown, runQuality } from "./quality.js";
 import { Rng } from "./rng.js";
 import { robustnessMarkdown, runRobustness } from "./robustness.js";
@@ -29,6 +30,7 @@ Suites
   robustness    The same samples disguised (encodings, scripts, spacing): what still gets caught.
   frameworks    Threat and control framework cases: what a guardrail does at each stage.
   load          Throughput and latency under a steady request rate.
+  probe         Your own prompts from a CSV or JSONL file, played against the endpoint.
   all           quality, robustness, frameworks and a load smoke test.
 
 The tool under test
@@ -39,6 +41,8 @@ The tool under test
   --adapter <file.json>   Any other HTTP guardrail, described in JSON. See docs/ADAPTERS.md.
 
 Options
+  --prompts <file>        probe: a CSV or JSONL of your own prompts. Needs a text column.
+  --concurrency <n>       probe: prompts in flight at once. Default 4.
   --per-entity <n>        Synthetic samples per entity type. Default 30.
   --seed <n>              Seed for the generated samples. Default 1.
   --dataset <file>        Score an extra dataset (JSONL or CSV); repeatable.
@@ -58,6 +62,8 @@ const { values: a, positionals } = parseArgs({
     "api-key": { type: "string" },
     "send-policy": { type: "boolean", default: false },
     adapter: { type: "string" },
+    prompts: { type: "string" },
+    concurrency: { type: "string", default: "4" },
     "per-entity": { type: "string", default: "30" },
     seed: { type: "string", default: "1" },
     dataset: { type: "string", multiple: true },
@@ -154,6 +160,19 @@ switch (suite) {
       seed: Number(a.seed),
     });
     finish("frameworks", r, frameworksMarkdown(r));
+    break;
+  }
+  case "probe": {
+    if (!a.prompts) {
+      console.error("probe needs --prompts <file.csv|file.jsonl>");
+      process.exit(2);
+    }
+    const prompts = readPrompts(a.prompts);
+    const r = await runProbe(adapter(), prompts, {
+      file: a.prompts,
+      concurrency: Number(a.concurrency),
+    });
+    finish("probe", r, probeMarkdown(r, { showText: !a["no-text"] }));
     break;
   }
   case "load": {
