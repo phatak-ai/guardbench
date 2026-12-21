@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 import type { Adapter } from "./adapters/index.js";
 import { genericAdapter, phatakAdapter } from "./adapters/index.js";
 import { type Sample, syntheticCorpus } from "./corpus.js";
-import { curatedSamples, externalSamples } from "./datasets.js";
+import { curatedSamples, datasetSamples } from "./datasets.js";
 import {
   frameworksMarkdown,
   httpFrameworkTarget,
@@ -99,16 +99,7 @@ function corpus(): { samples: Sample[]; sources: Record<string, number> } {
     ...syntheticCorpus(new Rng(Number(a.seed)), Number(a["per-entity"])),
     ...curatedSamples(),
   ];
-  for (const path of a.dataset ?? []) {
-    samples.push(
-      ...externalSamples(path, {
-        textField: "text",
-        labelField: "label",
-        positive: ["1", "true", "jailbreak", "injection"],
-        as: "jailbreak",
-      }),
-    );
-  }
+  for (const path of a.dataset ?? []) samples.push(...datasetSamples(path));
   const sources: Record<string, number> = {};
   for (const s of samples) sources[s.source] = (sources[s.source] ?? 0) + 1;
   return { samples, sources };
