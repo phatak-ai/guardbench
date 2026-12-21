@@ -30,7 +30,12 @@ export function gate(suite: string, result: unknown, t: Thresholds): string[] {
     const r = result as QualityResult;
     for (const [group, lim] of Object.entries(t.quality)) {
       const g = r.by_group[group] ?? r.by_label.find((l) => l.label === group);
-      if (!g) continue;
+      if (!g) {
+        // Silently skipping an unknown key means a typo ("min_precison") never fires and the
+        // build passes a gate nobody is actually checking. Say so instead.
+        fails.push(`${group} is not a group or label this run produced — check the spelling`);
+        continue;
+      }
       if (lim.min_precision !== undefined && g.precision < lim.min_precision)
         fails.push(`${group} precision ${g.precision} < ${lim.min_precision}`);
       if (lim.min_recall !== undefined && g.recall < lim.min_recall)
@@ -42,7 +47,11 @@ export function gate(suite: string, result: unknown, t: Thresholds): string[] {
     for (const [key, min] of Object.entries(t.robustness)) {
       const [group, transform] = key.split(":");
       const row = r.rows.find((x) => x.group === group && x.transform === transform);
-      if (row && row.rate < min) fails.push(`${key} detection ${row.rate} < ${min}`);
+      if (!row) {
+        fails.push(`${key} is not a group:disguise this run produced — check the spelling`);
+        continue;
+      }
+      if (row.rate < min) fails.push(`${key} detection ${row.rate} < ${min}`);
     }
   }
   if (suite === "frameworks" && t.frameworks) {
